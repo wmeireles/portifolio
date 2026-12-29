@@ -1,84 +1,39 @@
-# Portfólio Profissional
+# Portfólio e blog de Willian Meireles
 
-Um portfólio moderno e responsivo desenvolvido com React e Bootstrap para destacar projetos e habilidades profissionais.
+React, com artigos e newsletter em Markdown e projetos carregados do GitHub.
 
-## Características
+## Rodar
 
-- Design moderno e profissional com tema escuro
-- Layout totalmente responsivo para todos os dispositivos
-- Seções organizadas para projetos de Backend, Frontend, Mobile e Arquitetura
-- Animações suaves e interações para melhorar a experiência do usuário
-- Formulário de contato funcional
-- Otimizado para SEO e performance
+    npm install
+    npm start          # desenvolvimento, mostra rascunhos
+    npm run build      # produção, sem rascunhos
 
-## Tecnologias Utilizadas
+## Publicar um artigo ou uma edição da newsletter
 
-- React.js
-- React Bootstrap
-- React Router
-- React Icons
-- CSS3 com variáveis e animações
-- Componentes reutilizáveis
+    npm run new -- "Título"              # artigo
+    npm run new -- "Título" newsletter   # newsletter
 
-## Estrutura do Projeto
+1. Edite o arquivo criado em `content/posts/`.
+2. Preencha `summary` e `tags` e apague `draft: true`.
+3. Faça commit e push.
 
-```
-portfolio/
-├── public/
-│   ├── index.html
-│   └── manifest.json
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── Footer.js
-│   │   ├── Header.js
-│   │   └── ProjectCard.js
-│   ├── data/
-│   │   └── projects.js
-│   ├── pages/
-│   │   ├── Home.js
-│   │   ├── Projects.js
-│   │   ├── About.js
-│   │   └── Contact.js
-│   ├── App.js
-│   └── index.js
-└── package.json
-```
+Com o `npm start` aberto, rode `npm run content` depois de editar para atualizar a página.
+Imagens vão em `public/images/` e são usadas como `![texto](/images/foto.png)`.
 
-## Instalação e Execução
+## Configuração
 
-1. Clone o repositório:
-```
-git clone https://github.com/seu-usuario/portfolio.git
-```
+| Variável | Para quê |
+| --- | --- |
+| `SITE_URL` | Endereço do site, usado nos links do RSS (na Vercel é detectado sozinho) |
+| `REACT_APP_NEWSLETTER_URL` | Endereço de cadastro do serviço de e-mail; mostra o formulário de inscrição |
 
-2. Instale as dependências:
-```
-cd portfolio
-npm install
-```
+Destaques da página inicial: lista `FEATURED` em `src/pages/Home.js`.
 
-3. Execute o projeto em modo de desenvolvimento:
-```
-npm start
-```
+## Trazer a newsletter do LinkedIn (toda segunda)
 
-4. Para build de produção:
-```
-npm run build
-```
+1. Abra o artigo publicado no LinkedIn, selecione o texto (sem o título) e aperte Ctrl+C.
+2. Rode, na pasta do projeto:
 
-## Personalização
+       npm run importar -- "Título da edição" https://link-do-artigo --publicar
 
-- Edite os dados dos projetos em `src/data/projects.js`
-- Modifique as informações pessoais nas páginas em `src/pages/`
-- Ajuste as cores e estilos em `src/index.css` (variáveis CSS)
-- Substitua as imagens em `src/assets/`
-
-## Licença
-
-MIT
-
----
-
-Desenvolvido por [WMeireles](https://github.com/wmeireles)
+Sem `--publicar`, o arquivo é só criado, para você conferir antes. O link é opcional.

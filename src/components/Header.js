@@ -1,122 +1,75 @@
-import React, { useState, useEffect } from 'react';
-import { Navbar, Container, Nav } from 'react-bootstrap';
-import { Link, useLocation } from 'react-router-dom';
-import { FaMoon, FaSun } from 'react-icons/fa';
-import './Header.css';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { FaBars, FaGithub, FaRss, FaSearch } from 'react-icons/fa';
+import Search from './Search';
+import { GITHUB_USER, SITE_NAME } from '../lib/data';
+
+const links = [
+  ['/', 'Blog'],
+  ['/newsletter', 'Newsletter'],
+  ['/projetos', 'Projetos'],
+  ['/sobre', 'Sobre'],
+  ['/arquivo', 'Arquivo'],
+  ['/tags', 'Tags'],
+  ['/contato', 'Contato'],
+];
+
+function savedTheme() {
+  try { return localStorage.getItem('theme') || 'system'; } catch { return 'system'; }
+}
 
 const Header = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => {
-    // Verifica se há uma preferência salva no localStorage
-    const savedTheme = localStorage.getItem('darkMode');
-    // Se não houver, usa o tema escuro como padrão
-    return savedTheme !== null ? JSON.parse(savedTheme) : true;
-  });
-  const location = useLocation();
-  
-  // Função para alternar entre tema claro e escuro
-  const toggleTheme = () => {
-    const newDarkMode = !darkMode;
-    setDarkMode(newDarkMode);
-    
-    // Salva a preferência no localStorage
-    localStorage.setItem('darkMode', JSON.stringify(newDarkMode));
-  };
+  const [theme, setTheme] = useState(savedTheme);
+  const [menu, setMenu] = useState(false);
+  const [search, setSearch] = useState(false);
+  const { pathname } = useLocation();
+  const closeSearch = useCallback(() => setSearch(false), []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+    if (theme === 'system') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch {}
+  }, [theme]);
+
+  useEffect(() => {
+    setMenu(false);
+    setSearch(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearch(true);
       }
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Fechar o menu ao clicar em um link
-  useEffect(() => {
-    setExpanded(false);
-  }, [location]);
-  
-  // Aplicar o tema ao carregar a página ou quando mudar
-  useEffect(() => {
-    if (darkMode) {
-      document.body.classList.add('dark-mode');
-      document.body.classList.remove('light-mode');
-    } else {
-      document.body.classList.add('light-mode');
-      document.body.classList.remove('dark-mode');
-    }
-  }, [darkMode]);
-
   return (
-    <Navbar 
-      expand="lg" 
-      className={`fixed-top ${scrolled ? 'scrolled' : ''}`}
-      expanded={expanded}
-      onToggle={setExpanded}
-    >
-      <Container>
-        <Navbar.Brand as={Link} to="/" className="logo">
-          <span className="logo-text">WM</span>
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav">
-          <span className="navbar-toggler-icon"></span>
-        </Navbar.Toggle>
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
-            <Nav.Link 
-              as={Link} 
-              to="/" 
-              className={location.pathname === '/' ? 'active' : ''}
-            >
-              <span className="nav-number">01.</span> Home
-            </Nav.Link>
-            <Nav.Link 
-              as={Link} 
-              to="/projects" 
-              className={location.pathname === '/projects' ? 'active' : ''}
-            >
-              <span className="nav-number">02.</span> Casos de Sucesso
-            </Nav.Link>
-            <Nav.Link 
-              as={Link} 
-              to="/about" 
-              className={location.pathname === '/about' ? 'active' : ''}
-            >
-              <span className="nav-number">03.</span> Sobre Mim
-            </Nav.Link>
-            <Nav.Link 
-              as={Link} 
-              to="/contact" 
-              className={location.pathname === '/contact' ? 'active' : ''}
-            >
-              <span className="nav-number">04.</span> Agendar Call
-            </Nav.Link>
-            <Nav.Link 
-              href="curriculo Willian Meireles.pdf" 
-              target="_blank" 
-              className="resume-button"
-            >
-              Currículo
-            </Nav.Link>
-            <Nav.Link 
-              onClick={toggleTheme}
-              className="theme-toggle"
-              aria-label={darkMode ? "Mudar para tema claro" : "Mudar para tema escuro"}
-            >
-              {darkMode ? <FaSun /> : <FaMoon />}
-            </Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header className="header">
+      <div className="header-inner">
+        <Link to="/" className="brand">{SITE_NAME}</Link>
+        <button className="icon menu-button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu(!menu)}><FaBars /></button>
+        <nav className={menu ? 'nav open' : 'nav'}>
+          {links.map(([to, label]) => <NavLink key={to} to={to} end={to === '/'}>{label}</NavLink>)}
+        </nav>
+        <div className="tools">
+          <button className="search-button" onClick={() => setSearch(true)} aria-label="Buscar">
+            <FaSearch /> <kbd>Ctrl K</kbd>
+          </button>
+          <a className="icon" href={`${process.env.PUBLIC_URL}/rss.xml`} aria-label="RSS"><FaRss /></a>
+          <a className="icon" href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
+          <select aria-label="Tema" value={theme} onChange={(e) => setTheme(e.target.value)}>
+            <option value="light">Claro</option>
+            <option value="dark">Escuro</option>
+            <option value="system">Sistema</option>
+          </select>
+        </div>
+      </div>
+      {search && <Search onClose={closeSearch} />}
+    </header>
   );
 };
 

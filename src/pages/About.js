@@ -1,210 +1,113 @@
 import React from 'react';
-import { Container, Row, Col, ProgressBar } from 'react-bootstrap';
-import { FaCode, FaServer, FaMobile, FaPencilRuler } from 'react-icons/fa';
-import bannersobre from '../assets/images/Bannersobre.jpeg';
-import './About.css';
+import photo from '../assets/images/Bannersobre.jpeg';
 
-const About = () => {
-  const skills = [
-    { name: "HTML/CSS", percentage: 95 },
-    { name: "JavaScript", percentage: 90 },
-    { name: "React", percentage: 85 },
-    { name: "Node.js", percentage: 80 },
-    { name: "Python", percentage: 75 },
-    { name: "Arquitetura de Software", percentage: 90 },
-    { name: "Cloud (AWS/Azure)", percentage: 85 }
-  ];
+// Conteúdo baseado no currículo (public/Curriculo Willian Meireles.pdf).
+const skills = [
+  'Python', 'FastAPI', 'Django', 'APIs REST', 'Microsserviços', 'LLMs (OpenAI / Anthropic)', 'RAG',
+  'Agentes de IA', 'Prompt Engineering', 'LangChain', 'MCP', 'Tool calling', 'Bancos de dados vetoriais',
+  'Avaliação de modelos', 'n8n', 'SQL / NoSQL', 'Docker', 'CI/CD', 'Git',
+  'Cloud (estudos e projetos pessoais)',
+];
 
-  const experiences = [
-    {
-      title: "Analista de Suporte de T.I Nivel 2",
-      company: "STEFANINI",
-      period: "03/2025 - Presente",
-      description: "Suporte técnico avançado para sistemas de informação, resolução de problemas complexos e otimização de processos internos. e inovação em soluções tecnológicas."
-    },
-    {
-      title: "Analista de Suporte de T.I",
-      company: "Claro Brasil",
-      period: "2022 - 2024",
-      description: "suporte técnico de nível 1 e 2, resolução de problemas de software e hardware, atendimento ao cliente e manutenção de sistemas."
-    },
-    {
-      title: "Assistente Administrativo",
-      company: "Sitel Do Brasil",
-      period: "2020 - 2022",
-      description: "Desenvolvimento de soluções administrativas, suporte a equipes de vendas e atendimento ao cliente, além de otimização de processos internos. aprimorar artigos ultilizando HTML, CSS e JavaScript."
-    }
-  ];
+const experiences = [
+  {
+    title: 'Backend Engineer Pleno | Applied AI Engineer',
+    place: 'Nexor',
+    period: 'maio de 2026 – atual · remoto',
+    description: 'Infraestrutura do Project Nexor, voltado à otimização de bases de código para aplicações com LLMs e RAG em produção: ingestão, processamento e recuperação semântica de informações.',
+  },
+  {
+    title: 'Founder / Software Engineer | Applied AI Engineer',
+    place: 'MigraFlow',
+    period: 'abril de 2024 – atual · Sorocaba, SP',
+    description: 'Plataforma SaaS que automatiza com IA o mapeamento e a migração de schemas de bancos de dados, com Python, FastAPI, Django, pipelines de RAG e fluxos em n8n.',
+  },
+  {
+    title: 'Líder Técnico',
+    place: 'Comunidade Frontend Fusion',
+    period: 'maio de 2025 – outubro de 2026',
+    description: 'Liderança técnica de uma equipe de desenvolvimento, com mentoria e uma rotina estruturada de Pull Requests e code reviews.',
+  },
+  {
+    title: 'Analista de Ativos de TI / Analista de Suporte de TI',
+    place: 'Stefanini Brasil',
+    period: 'março de 2025 – outubro de 2026 · Sorocaba, SP',
+    description: 'Suporte a mais de 500 usuários e criação de uma base de conhecimento que reduziu em 20% a recorrência de chamados.',
+  },
+  {
+    title: 'Analista de Suporte de TI',
+    place: 'Bunge',
+    period: 'janeiro – fevereiro de 2025 · Santos, SP',
+    description: 'Padronização de imagens de sistemas e automação do provisionamento de estações, reduzindo em 30% o tempo de configuração.',
+  },
+  {
+    title: 'Analista de Suporte de TI | Gestão de Acessos',
+    place: 'Claro Brasil',
+    period: 'março de 2022 – abril de 2024 · São Paulo',
+    description: 'Gestão de acessos N1 e N2 em sistemas críticos (IDM, Active Directory, SAP e CRM), com SLAs acima de 95%.',
+  },
+  {
+    title: 'Assistente Administrativo',
+    place: 'Sitel Group',
+    period: 'março de 2021 – março de 2022',
+    description: 'Páginas e conteúdos digitais responsivos com HTML, CSS, JavaScript e Bootstrap.',
+  },
+];
 
-  const education = [
-    {
-      degree: "Curso de inglês",
-      institution: "Cultura Inglesa",
-      period: "2025 - até o momento",
-      description: "Curso de inglês avançado, com foco em conversação, escrita e compreensão auditiva."
-    },
-    {
-      degree: "Pós-Graduação em Engenharia de Software",
-      institution: "Anhanguera",
-      period: "2023 - 2025",
-      description: "Formação avançada em desenvolvimento de software, com foco em metodologias ágeis e arquitetura de sistemas."
-    },
-    {
-      degree: "Graduação em Analise de desenvolvimento de Sistemas",
-      institution: "Uninove",
-      period: "2021-2023",
-      description: "Formação sólida em desenvolvimento de software, com foco em tecnologias web e mobile."
-    }
-  ];
+const education = [
+  { title: 'Pós-graduação em Engenharia de Software', place: 'Anhanguera', period: '2024 – 2025' },
+  { title: 'Análise e Desenvolvimento de Sistemas', place: 'Uninove', period: '2019 – 2022' },
+  { title: 'Inglês GB1 + GB2', place: 'Cultura Inglesa', period: '2025 – 2026' },
+];
 
-  return (
-    <div className="about-page section-padding">
-      <Container>
-        <div className="page-header text-center mb-5">
-          <h1 className="page-title fade-in">Sobre Mim</h1>
-          <p className="page-description fade-in delay-1">
-            Conheça mais sobre minha jornada, habilidades e experiências.
-          </p>
-        </div>
+const certifications = [
+  'Agentic AI: Build Your First Agentic AI System',
+  'Liderança com Inovação: Estratégias para Manter sua Equipe na Vanguarda da IA',
+  'Aprenda Flutter e Desenvolva Apps para Android e iOS',
+  'Introdução ao JavaScript',
+];
 
-        <Row className="align-items-center mb-5">
-          <Col lg={6} className="mb-4 mb-lg-0">
-            <div className="about-image-container fade-in">
-              <div className="about-image-wrapper">
-                <div className="about-image" style={{ backgroundImage: `url(${bannersobre})` }}></div>
-                <div className="about-image-border"></div>
-              </div>
-            </div>
-          </Col>
-          <Col lg={6}>
-            <div className="about-content fade-in delay-2">
-              <h2 className="section-title">Quem sou eu</h2>
-              <p>
-                Olá! Sou Engenheiro de Software com paixão por construir experiências digitais que unem design refinado e soluções tecnológicas robustas.
-              </p>
-              <p>
-                Com mais de 3 anos de experiência na área de tecnologia, atuei em projetos diversos — desde aplicativos móveis até sistemas web complexos. Meu foco é desenvolver produtos acessíveis, eficientes e centrados no usuário, garantindo usabilidade e desempenho.
-              </p>
-              <p>
-                Tenho especialização em tecnologias modernas como React, Node.js, React Native, além de domínio em ferramentas de design como Figma e Adobe XD. Estou sempre em busca de inovação, aprendendo continuamente e acompanhando as melhores práticas do mercado.
-              </p>
-              <p>
-                Seja no frontend, backend ou na experiência do usuário, meu compromisso é entregar soluções de alto impacto com qualidade e propósito.
-              </p>
-            </div>
-          </Col>
-        </Row>
+const Timeline = ({ title, items }) => (
+  <section>
+    <h2>{title}</h2>
+    {items.map((i) => (
+      <article className="entry" key={`${i.title}-${i.place}`}>
+        <h3>{i.title}</h3>
+        <p className="muted">{i.place} · {i.period}</p>
+        {i.description && <p>{i.description}</p>}
+      </article>
+    ))}
+  </section>
+);
 
-        <Row className="mb-5">
-          <Col lg={12}>
-            <h2 className="section-title text-center mb-5 fade-in">Minhas Especialidades</h2>
-          </Col>
-          <Col md={3} className="mb-4 fade-in">
-            <div className="specialty-card">
-              <div className="specialty-icon">
-                <FaCode />
-              </div>
-              <h3>Frontend</h3>
-              <p>
-                Desenvolvimento de interfaces responsivas e interativas utilizando React, 
-                Vue.js, HTML5, CSS3 e JavaScript moderno.
-              </p>
-            </div>
-          </Col>
-          <Col md={3} className="mb-4 fade-in delay-1">
-            <div className="specialty-card">
-              <div className="specialty-icon">
-                <FaServer />
-              </div>
-              <h3>Backend</h3>
-              <p>
-                Criação de APIs robustas e escaláveis com Node.js, Express, Python, 
-                bancos de dados SQL e NoSQL.
-              </p>
-            </div>
-          </Col>
-          <Col md={3} className="mb-4 fade-in delay-2">
-            <div className="specialty-card">
-              <div className="specialty-icon">
-                <FaMobile />
-              </div>
-              <h3>Mobile</h3>
-              <p>
-                Desenvolvimento de aplicativos móveis nativos e híbridos com React Native, 
-                Flutter e integração com APIs.
-              </p>
-            </div>
-          </Col>
-          <Col md={3} className="mb-4 fade-in delay-3">
-            <div className="specialty-card">
-              <div className="specialty-icon">
-                <FaPencilRuler />
-              </div>
-              <h3>Arquitetura de Software</h3>
-              <p>
-                Desenho de soluções técnicas de alta performance e escalabilidade, 
-                focando na integração entre sistemas e padrões de projeto.
-              </p>
-            </div>
-          </Col>
-        </Row>
-
-        <Row className="mb-5">
-          <Col lg={12}>
-            <h2 className="section-title text-center mb-5 fade-in">Habilidades</h2>
-          </Col>
-          {skills.map((skill, index) => (
-            <Col md={6} key={index} className="mb-4 fade-in" style={{ animationDelay: `${0.1 * index}s` }}>
-              <div className="skill-item">
-                <div className="d-flex justify-content-between mb-2">
-                  <span className="skill-name">{skill.name}</span>
-                  <span className="skill-percentage">{skill.percentage}%</span>
-                </div>
-                <ProgressBar now={skill.percentage} variant="custom" />
-              </div>
-            </Col>
-          ))}
-        </Row>
-
-        <Row className="mb-5">
-          <Col lg={6} className="mb-4 mb-lg-0">
-            <h2 className="section-title mb-4 fade-in">Experiência</h2>
-            <div className="timeline">
-              {experiences.map((exp, index) => (
-                <div className="timeline-item fade-in" key={index} style={{ animationDelay: `${0.2 * index}s` }}>
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-content">
-                    <h3>{exp.title}</h3>
-                    <p className="timeline-meta">
-                      {exp.company} | {exp.period}
-                    </p>
-                    <p className="timeline-description">{exp.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Col>
-          <Col lg={6}>
-            <h2 className="section-title mb-4 fade-in">Educação</h2>
-            <div className="timeline">
-              {education.map((edu, index) => (
-                <div className="timeline-item fade-in" key={index} style={{ animationDelay: `${0.2 * index}s` }}>
-                  <div className="timeline-dot"></div>
-                  <div className="timeline-content">
-                    <h3>{edu.degree}</h3>
-                    <p className="timeline-meta">
-                      {edu.institution} | {edu.period}
-                    </p>
-                    <p className="timeline-description">{edu.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Col>
-        </Row>
-      </Container>
+const About = () => (
+  <div className="post">
+    <h1>Sobre mim</h1>
+    <img className="photo" src={photo} alt="Willian Meireles" />
+    <div className="prose">
+      <p>
+        Sou Engenheiro de Software Backend e Applied AI Engineer, com foco em Python (FastAPI e Django),
+        APIs REST, microsserviços e soluções com IA generativa.
+      </p>
+      <p>
+        Atuo na Nexor e sou fundador do MigraFlow, onde construo fluxos de RAG, agentes de IA, integrações
+        com LLMs da OpenAI e da Anthropic e automações com n8n.
+      </p>
     </div>
-  );
-};
+    <p><a href={`${process.env.PUBLIC_URL}/Curriculo Willian Meireles.pdf`} target="_blank" rel="noopener noreferrer">Baixar currículo (PDF)</a></p>
+
+    <h2>Competências</h2>
+    <div className="tags large">{skills.map((s) => <span className="tag" key={s}>{s}</span>)}</div>
+
+    <Timeline title="Experiência" items={experiences} />
+    <Timeline title="Formação" items={education} />
+
+    <h2>Certificações</h2>
+    <ul>{certifications.map((c) => <li key={c}>{c}</li>)}</ul>
+
+    <h2>Idiomas</h2>
+    <p>Português (nativo) · Inglês (básico)</p>
+  </div>
+);
 
 export default About;

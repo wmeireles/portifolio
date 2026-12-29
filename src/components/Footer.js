@@ -1,35 +1,17 @@
 import React from 'react';
-import { Container, Row, Col } from 'react-bootstrap';
-import { FaGithub, FaLinkedinIn, FaEnvelope } from 'react-icons/fa';
-import './Footer.css';
+import { Link } from 'react-router-dom';
+import { GITHUB_USER, SITE_NAME } from '../lib/data';
 
-const Footer = () => {
-  const currentYear = new Date().getFullYear();
-  
-  return (
-    <footer className="footer">
-      <Container>
-        <Row className="justify-content-center">
-          <Col md={6} className="text-center">
-            <div className="social-links">
-              <a href="https://github.com/wmeireles" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                <FaGithub />
-              </a>
-              <a href="https://www.linkedin.com/in/willian-meireles/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <FaLinkedinIn />
-              </a>
-              <a href="mailto:willianmeireles2021@gmail.com" aria-label="Email">
-                <FaEnvelope />
-              </a>
-            </div>
-            <p className="copyright">
-              Desenvolvido com <span className="heart">❤</span> por WMeireles © {currentYear}
-            </p>
-          </Col>
-        </Row>
-      </Container>
-    </footer>
-  );
-};
+const Footer = () => (
+  <footer className="footer">
+    <span>© {new Date().getFullYear()} {SITE_NAME}</span>
+    <nav>
+      <Link to="/arquivo">Arquivo</Link>
+      <a href={`${process.env.PUBLIC_URL}/rss.xml`}>RSS</a>
+      <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/willian-meireles/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </footer>
+);
 
 export default Footer;

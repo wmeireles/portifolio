@@ -20,3 +20,8 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+
+# gerados por scripts/build-content.js
+/public/content
+/public/rss.xml
